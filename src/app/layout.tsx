@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Figtree, Syne } from "next/font/google";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
-import { AntdProvider } from "@/components/providers/AntdProvider";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
 import "./globals.css";
 
 const display = Syne({
@@ -32,11 +31,11 @@ export default function RootLayout({
       <body
         className={`${display.variable} ${sans.variable} flex min-h-dvh flex-col overflow-x-clip`}
       >
-        <AntdProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </AntdProvider>
+        <Header />
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-8 sm:px-6 lg:px-8">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );
