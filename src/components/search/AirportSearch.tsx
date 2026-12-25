@@ -2,6 +2,7 @@
 
 import { Loader2, MapPin, Plane } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import toast from "react-hot-toast";
 import { api, type ApiResponse, getApiErrorMessage } from "@/lib/api";
 import type { Airport } from "@/types/airports/airport";
 import { DismissOverlay } from "./DismissOverlay";
@@ -30,7 +31,6 @@ export function AirportSearch({
   const [results, setResults] = useState<Airport[]>([]);
   const [loading, setLoading] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [error, setError] = useState("");
 
   const suggestions = useMemo(
     () =>
@@ -47,13 +47,11 @@ export function AirportSearch({
     if (!keyword) {
       setResults([]);
       setLoading(false);
-      setError("");
       return;
     }
 
     const timer = setTimeout(async () => {
       setLoading(true);
-      setError("");
       try {
         const { data } = await api.get<ApiResponse<Airport>>(
           "/api/v1/airports/search",
@@ -63,7 +61,10 @@ export function AirportSearch({
         setActiveIndex(0);
       } catch (caught) {
         setResults([]);
-        setError(getApiErrorMessage(caught, "Airports could not be loaded."));
+        toast.error(
+          getApiErrorMessage(caught, "Airports could not be loaded."),
+          { id: "airport-search-error" },
+        );
       } finally {
         setLoading(false);
       }
@@ -161,17 +162,13 @@ export function AirportSearch({
                 </li>
               ) : null}
 
-              {!loading && error ? (
-                <li className="px-4 py-3 text-sm text-theme-active">{error}</li>
-              ) : null}
-
-              {!loading && !error && !query.trim() ? (
+              {!loading && !query.trim() ? (
                 <li className="px-4 py-3 text-sm text-ink-soft">
                   Type a city name or airport code to search.
                 </li>
               ) : null}
 
-              {!loading && !error && query.trim() && suggestions.length === 0 ? (
+              {!loading && query.trim() && suggestions.length === 0 ? (
                 <li className="px-4 py-3 text-sm text-ink-soft">
                   No airports match that search.
                 </li>

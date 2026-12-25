@@ -1,12 +1,8 @@
 "use client";
 
-import {
-  AlertCircle,
-  ArrowLeftRight,
-  Loader2,
-  Search,
-} from "lucide-react";
+import { ArrowLeftRight, Loader2, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import toast from "react-hot-toast";
 import { AirportSearch } from "@/components/search/AirportSearch";
 import { DateField } from "@/components/search/DateCalendar";
 import {
@@ -82,7 +78,6 @@ export function FlightSearch({
     { id: "t-1", dob: "" },
   ]);
   const [cabin, setCabin] = useState<CabinClass>("economy");
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -131,7 +126,6 @@ export function FlightSearch({
   function swapAirports() {
     setOrigin(destination);
     setDestination(origin);
-    setError("");
   }
 
   function changeDepart(value: string) {
@@ -139,7 +133,6 @@ export function FlightSearch({
     if (returnDate && returnDate < value) {
       setReturnDate(isoAfter(value, 1));
     }
-    setError("");
   }
 
   function enableReturn() {
@@ -149,25 +142,25 @@ export function FlightSearch({
 
   async function submit() {
     if (origin.iataCode === destination.iataCode) {
-      setError("Choose two different cities for this trip.");
+      toast.error("Choose two different cities for this trip.");
       return;
     }
     if (!depart) {
-      setError("Choose a departure date.");
+      toast.error("Choose a departure date.");
       return;
     }
     if (tripType === "round-trip" && (!returnDate || returnDate < depart)) {
-      setError("Choose a return date on or after departure.");
+      toast.error("Choose a return date on or after departure.");
       return;
     }
     const missingIndex = travellers.findIndex((t) => !t.dob);
     if (missingIndex !== -1) {
-      setError(`Enter date of birth for Traveller ${missingIndex + 1}.`);
+      toast.error(`Enter date of birth for Traveller ${missingIndex + 1}.`);
       return;
     }
     const futureIndex = travellers.findIndex((t) => t.dob > minDate);
     if (futureIndex !== -1) {
-      setError(`Date of birth for Traveller ${futureIndex + 1} cannot be in the future.`);
+      toast.error(`Date of birth for Traveller ${futureIndex + 1} cannot be in the future.`);
       return;
     }
 
@@ -188,7 +181,6 @@ export function FlightSearch({
     }
 
     setLoading(true);
-    setError("");
 
     try {
       await api.post<ApiResponse<FlightOffer>>("/api/v1/flights", {
@@ -196,7 +188,7 @@ export function FlightSearch({
         passengers: passengerPayload(travellers),
       });
     } catch (caught) {
-      setError(
+      toast.error(
         getApiErrorMessage(
           caught,
           "Flights could not be loaded. Try again in a moment.",
@@ -233,7 +225,6 @@ export function FlightSearch({
                   if (value === "round-trip" && !returnDate) {
                     setReturnDate(isoAfter(depart, 3));
                   }
-                  setError("");
                 }}
                 className={`rounded-md px-4 py-2 text-xs font-bold tracking-[0.12em] uppercase transition ${tripType === value
                   ? "bg-theme-active text-white shadow-sm"
@@ -318,7 +309,6 @@ export function FlightSearch({
             onChange={(value) => {
               setReturnDate(value);
               setTripType("round-trip");
-              setError("");
             }}
             onDisabledClick={enableReturn}
           />
@@ -326,22 +316,9 @@ export function FlightSearch({
           <TravelerPicker
             travellers={travellers}
             maxDob={minDate}
-            onTravellersChange={(next) => {
-              setTravellers(next);
-              setError("");
-            }}
+            onTravellersChange={setTravellers}
           />
         </div>
-
-        {error ? (
-          <p
-            role="alert"
-            className="mt-3 flex items-center gap-2 rounded-md bg-theme-inactive px-4 py-2.5 text-sm font-semibold text-theme-active"
-          >
-            <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
-            {error}
-          </p>
-        ) : null}
 
         <div className="mt-3 flex flex-col items-stretch justify-between gap-3 px-1 sm:flex-row sm:items-center">
           <p className="px-2 text-sm text-ink-soft">{tripLabel}</p>

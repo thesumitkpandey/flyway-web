@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree, Syne } from "next/font/google";
+import { Toaster } from "react-hot-toast";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import "./globals.css";
@@ -34,6 +35,25 @@ export default function RootLayout({
         <Header />
         <main className="w-full flex-1">{children}</main>
         <Footer />
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            duration: 4000,
+            style: {
+              borderRadius: "6px",
+              background: "#10141c",
+              color: "#ffffff",
+              fontSize: "14px",
+              fontWeight: 500,
+            },
+            error: {
+              iconTheme: {
+                primary: "#da0e29",
+                secondary: "#ffffff",
+              },
+            },
+          }}
+        />
       </body>
     </html>
   );
