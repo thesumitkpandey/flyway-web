@@ -1,20 +1,24 @@
 import type { Config } from "tailwindcss";
 
-/** Brand color. Change `themeActive` only — inactive is derived from it. */
+/** Brand colors. Change `themeActive` / `themeDark` here — derived shades update automatically. */
 const themeActive = "#da0e29";
 const themeInactive = `color-mix(in srgb, ${themeActive} 16%, #fff)`;
+const themeDark = "#10141c";
+const themeDarkSoft = `color-mix(in srgb, ${themeDark} 10%, #fff)`;
 
 const config: Config = {
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
-        // Brand — change themeActive above only
+        // Brand — change themeActive / themeDark above only
         "theme-active": themeActive,
         "theme-inactive": themeInactive,
+        "theme-dark": themeDark,
+        "theme-dark-soft": themeDarkSoft,
         // Neutrals used by shell + pages
         ink: {
-          DEFAULT: "#10141c",
+          DEFAULT: themeDark,
           soft: "#4a5160",
           faint: "#8b93a3",
         },

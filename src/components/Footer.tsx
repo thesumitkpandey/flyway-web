@@ -5,8 +5,8 @@ const footerLinks = [
   {
     heading: "Explore",
     links: [
-      { label: "Search Flights", href: "/" },
-      { label: "Popular Routes", href: "/" },
+      { label: "Search Flights", href: "/#flight-search" },
+      { label: "Popular Routes", href: "/#destinations" },
       { label: "Fare Calendar", href: "/" },
     ],
   },
@@ -52,9 +52,9 @@ export function Footer() {
           <div className="space-y-4 sm:col-span-3 md:col-span-1">
             <Link
               href="/"
-              className={`inline-flex items-center gap-2.5 rounded-xl ${focusRing}`}
+              className={`inline-flex items-center gap-2.5 rounded-md ${focusRing}`}
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-theme-active shadow-md">
+              <span className="flex h-10 w-10 items-center justify-center rounded-md bg-white text-theme-active shadow-md">
                 <Plane className="h-5 w-5" aria-hidden="true" />
               </span>
               <span className="font-display text-2xl font-bold tracking-tight">
@@ -81,7 +81,7 @@ export function Footer() {
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className={`inline-block rounded-sm text-white/70 transition hover:translate-x-1 hover:text-white ${focusRing}`}
+                      className={`inline-block rounded-md text-white/70 transition hover:translate-x-1 hover:text-white ${focusRing}`}
                     >
                       {item.label}
                     </Link>

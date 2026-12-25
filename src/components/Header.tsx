@@ -22,9 +22,9 @@ export function Header() {
       <div className="relative mx-auto flex max-w-[1440px] items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className={`group flex items-center gap-3 rounded-[3px] pr-1 ${focusRing}`}
+          className={`group flex items-center gap-3 rounded-md pr-1 ${focusRing}`}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-[3px] bg-white text-theme-active shadow-[0_6px_16px_-4px_rgba(0,0,0,0.3)] ring-1 ring-white/80 transition duration-200 group-hover:scale-105">
+          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-white text-theme-active shadow-[0_6px_16px_-4px_rgba(0,0,0,0.3)] ring-1 ring-white/80 transition duration-200 group-hover:scale-105">
             <Plane className="h-[18px] w-[18px]" aria-hidden="true" />
           </span>
           <span className="flex flex-col leading-none">
@@ -39,7 +39,7 @@ export function Header() {
 
         <Link
           href="/"
-          className={`group inline-flex items-center gap-2 rounded-[3px] border border-white bg-white px-5 py-2.5 text-xs font-bold tracking-[0.12em] text-theme-active uppercase shadow-[0_6px_18px_-6px_rgba(0,0,0,0.4)] transition duration-200 hover:-translate-y-px hover:bg-white/95 hover:shadow-[0_10px_22px_-6px_rgba(0,0,0,0.45)] ${focusRing}`}
+          className={`group inline-flex items-center gap-2 rounded-md border border-white bg-white px-5 py-2.5 text-xs font-bold tracking-[0.12em] text-theme-active uppercase shadow-[0_6px_18px_-6px_rgba(0,0,0,0.4)] transition duration-200 hover:-translate-y-px hover:bg-white/95 hover:shadow-[0_10px_22px_-6px_rgba(0,0,0,0.45)] ${focusRing}`}
         >
           Sign in
           <ArrowRight
