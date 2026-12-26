@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Plane } from "lucide-react";
-import { FlightSearch } from "@/components/FlightSearch";
+import { FlightSearch } from "./FlightSearch";
 
 export function HomeHero({
   initialFrom,

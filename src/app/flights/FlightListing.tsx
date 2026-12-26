@@ -5,7 +5,7 @@ import { CloudOff, Plane, RotateCw } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { api, type ApiErrorBody, type ApiResponse } from "@/lib/api";
-import { toItineraries } from "@/lib/flightResults";
+import { toItineraries } from "./itineraries";
 import {
   type FlightSearchCriteria,
   toSearchParams,

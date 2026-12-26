@@ -10,7 +10,7 @@ import {
   type Itinerary,
   type SortKey,
   sortItineraries,
-} from "@/lib/flightResults";
+} from "./itineraries";
 import type { FlightSearchCriteria } from "@/lib/flightSearchParams";
 import { DateStrip } from "./DateStrip";
 import { FilterPanel } from "./FilterPanel";

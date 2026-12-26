@@ -6,13 +6,9 @@ import { Plus, Trash2 } from "lucide-react";
 import { useId, useState } from "react";
 import { CABINS } from "@/lib/cabins";
 import type { CabinClass } from "@/lib/flightSearchParams";
+import type { Traveller } from "@/types/flights/traveller";
 import { DismissOverlay } from "./DismissOverlay";
 import { FieldTrigger, type FieldVariant } from "./FieldTrigger";
-
-export type Traveller = {
-  id: string;
-  dob: string;
-};
 
 const MAX_TRAVELLERS = 9;
 const DEFAULT_DOB_VIEW = dayjs("1998-01-01");

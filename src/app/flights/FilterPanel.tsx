@@ -19,7 +19,7 @@ import {
   stopGroup,
   type TimeOfDay,
   timeOfDay,
-} from "@/lib/flightResults";
+} from "./itineraries";
 import type { FlightSearchCriteria } from "@/lib/flightSearchParams";
 
 const STOP_LABELS = ["Non Stop", "1 Stop", "2+ Stops"];

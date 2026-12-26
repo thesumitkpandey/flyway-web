@@ -16,7 +16,7 @@ import {
   type Itinerary,
   type SortKey,
   sortItineraries,
-} from "@/lib/flightResults";
+} from "./itineraries";
 import type { FlightSearchCriteria } from "@/lib/flightSearchParams";
 import { AirlineLogo } from "./AirlineLogo";
 

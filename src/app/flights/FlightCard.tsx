@@ -10,7 +10,7 @@ import {
   formatMinutes,
   minutesBetween,
 } from "@/lib/date";
-import { formatMoney, type Itinerary } from "@/lib/flightResults";
+import { formatMoney, type Itinerary } from "./itineraries";
 import type { FlightSearchCriteria } from "@/lib/flightSearchParams";
 import type { FlightSlice } from "@/types/flights/search";
 import { AirlineLogo } from "./AirlineLogo";

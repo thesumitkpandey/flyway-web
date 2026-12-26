@@ -5,7 +5,7 @@ import { CalendarDays, CalendarSync, Clock, RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api, type ApiResponse } from "@/lib/api";
 import { formatClock, formatDisplayDate } from "@/lib/date";
-import { formatMoney, type Itinerary } from "@/lib/flightResults";
+import { formatMoney, type Itinerary } from "./itineraries";
 import type { ConditionDetail, FlightDetails } from "@/types/flights/details";
 import type { FlightOffer } from "@/types/flights/search";
 import { AirlineLogo } from "./AirlineLogo";

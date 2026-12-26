@@ -1,6 +1,6 @@
-import type { Traveller } from "@/components/search/TravelerPicker";
 import type { Airport } from "@/types/airports/airport";
 import type { SearchRequest } from "@/types/flights/search";
+import type { Traveller } from "@/types/flights/traveller";
 
 export type TripType = "round-trip" | "one-way";
 export type CabinClass = "economy" | "premium" | "business" | "first";
@@ -13,6 +13,31 @@ export interface FlightSearchCriteria {
   returnDate: string;
   travellers: Traveller[];
   cabin: CabinClass;
+}
+
+/** A search form before the cities are chosen. */
+type FlightSearchDraft = Omit<FlightSearchCriteria, "origin" | "destination"> & {
+  origin: Airport | null;
+  destination: Airport | null;
+};
+
+/** The finished search, or null while something is missing or invalid. */
+export function completeSearch(
+  draft: FlightSearchDraft,
+  today: string,
+): FlightSearchCriteria | null {
+  const { origin, destination, depart, returnDate, tripType, travellers } = draft;
+  if (!origin || !destination || origin.iataCode === destination.iataCode) {
+    return null;
+  }
+  if (!depart) return null;
+  if (tripType === "round-trip" && (!returnDate || returnDate < depart)) {
+    return null;
+  }
+  if (!travellers.length || travellers.some(({ dob }) => !dob || dob > today)) {
+    return null;
+  }
+  return { ...draft, origin, destination };
 }
 
 const VALID_CABINS = new Set<CabinClass>([

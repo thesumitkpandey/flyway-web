@@ -1,6 +1,6 @@
-import { HomeHero } from "@/components/home/HomeHero";
-import { PopularDestinations } from "@/components/home/PopularDestinations";
 import { todayIso } from "@/lib/date";
+import { HomeHero } from "./HomeHero";
+import { PopularDestinations } from "./PopularDestinations";
 
 export default async function Home({
   searchParams,

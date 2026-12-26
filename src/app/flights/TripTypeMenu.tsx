@@ -3,8 +3,8 @@
 import { Check, ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
 import type { TripType } from "@/lib/flightSearchParams";
-import { DismissOverlay } from "./DismissOverlay";
-import { FieldTrigger } from "./FieldTrigger";
+import { DismissOverlay } from "@/components/search/DismissOverlay";
+import { FieldTrigger } from "@/components/search/FieldTrigger";
 
 const TRIP_TYPES: { value: TripType; label: string }[] = [
   { value: "one-way", label: "One Way" },

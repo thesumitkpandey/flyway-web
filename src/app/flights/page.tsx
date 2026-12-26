@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { FlightListing } from "@/components/flights/FlightListing";
 import { isoAfter, todayIso } from "@/lib/date";
 import {
   fromSearchParams,
   type RawSearchParams,
 } from "@/lib/flightSearchParams";
+import { FlightListing } from "./FlightListing";
 
 export const metadata: Metadata = {
   title: "Flights — Flyway",
