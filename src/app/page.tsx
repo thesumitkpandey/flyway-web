@@ -1,25 +1,25 @@
-"use client";
+import { HomeHero } from "@/components/home/HomeHero";
+import { PopularDestinations } from "@/components/home/PopularDestinations";
+import { isoAfter, todayIso } from "@/lib/date";
 
-import { useState } from "react";
-import SearchComponent from "./components/search";
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ from?: string; to?: string }>;
+}) {
+  const params = await searchParams;
+  const minDate = todayIso();
 
-export default function Home() {
   return (
-    <main className="relative min-h-screen">
-
-      {/* Hero background */}
-      <section
-        className="h-[70vh] bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/home/hero-bg.webp')",
-        }}
+    <div className="bg-paper">
+      <HomeHero
+        initialFrom={params.from}
+        initialTo={params.to}
+        initialDepart={isoAfter(minDate, 1)}
+        initialReturn={isoAfter(minDate, 5)}
+        minDate={minDate}
       />
-
-      {/* Search component overlay */}
-      <div className="absolute top-[45vh] left-1/2 -translate-x-1/2 w-full px-4">
-        <SearchComponent  />
-      </div>
-
-    </main>
+      <PopularDestinations />
+    </div>
   );
 }
