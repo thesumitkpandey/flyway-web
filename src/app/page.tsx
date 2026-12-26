@@ -1,6 +1,6 @@
 import { HomeHero } from "@/components/home/HomeHero";
 import { PopularDestinations } from "@/components/home/PopularDestinations";
-import { isoAfter, todayIso } from "@/lib/date";
+import { todayIso } from "@/lib/date";
 
 export default async function Home({
   searchParams,
@@ -15,8 +15,8 @@ export default async function Home({
       <HomeHero
         initialFrom={params.from}
         initialTo={params.to}
-        initialDepart={isoAfter(minDate, 1)}
-        initialReturn={isoAfter(minDate, 5)}
+        initialDepart=""
+        initialReturn=""
         minDate={minDate}
       />
       <PopularDestinations />

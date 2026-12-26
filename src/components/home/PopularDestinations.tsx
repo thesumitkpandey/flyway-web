@@ -88,13 +88,6 @@ export function PopularDestinations() {
               fetched.
             </p>
           </div>
-          <Link
-            href="/#flight-search"
-            className="inline-flex items-center gap-1 self-start rounded-md bg-white px-4 py-2 text-sm font-semibold text-ink ring-1 ring-ink/10 transition hover:bg-theme-inactive hover:text-theme-active"
-          >
-            Start a search
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </Link>
         </div>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

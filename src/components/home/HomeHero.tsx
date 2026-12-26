@@ -36,7 +36,7 @@ export function HomeHero({
         />
       </div>
 
-      <div className="relative mx-auto max-w-[1440px] px-4 pt-8 pb-8 sm:px-6 sm:pt-10 lg:px-8 lg:pt-12">
+      <div className="relative mx-auto max-w-[1440px] px-4 pt-24 pb-8 sm:px-6 sm:pt-28 lg:px-8 lg:pt-32">
         <div className="max-w-2xl animate-fade-up text-white">
           <p className="inline-flex items-center gap-2 rounded-md bg-white/12 px-3 py-1 text-[11px] font-bold tracking-[0.18em] uppercase ring-1 ring-white/20 backdrop-blur-sm">
             <Plane className="size-3.5" aria-hidden="true" />

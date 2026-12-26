@@ -16,8 +16,14 @@ import {
 } from "date-fns";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useId, useState } from "react";
-import { formatDisplayDate, formatWeekday, toIsoDate } from "@/lib/date";
+import {
+  formatDisplayDate,
+  formatShortDate,
+  formatWeekday,
+  toIsoDate,
+} from "@/lib/date";
 import { DismissOverlay } from "./DismissOverlay";
+import { FieldTrigger, type FieldVariant } from "./FieldTrigger";
 
 type DateFieldProps = {
   label: string;
@@ -27,6 +33,7 @@ type DateFieldProps = {
   disabledHint?: string;
   onChange: (value: string) => void;
   onDisabledClick?: () => void;
+  variant?: FieldVariant;
 };
 
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
@@ -39,8 +46,13 @@ export function DateField({
   disabledHint,
   onChange,
   onDisabledClick,
+  variant = "card",
 }: DateFieldProps) {
   const dialogId = useId();
+  const dateLabel =
+    variant === "bar"
+      ? formatShortDate(value) || "Select date"
+      : formatDisplayDate(value);
   const [open, setOpen] = useState(false);
   const selected = value ? parseISO(value) : startOfDay(new Date());
   const [visibleMonth, setVisibleMonth] = useState(startOfMonth(selected));
@@ -62,35 +74,23 @@ export function DateField({
 
   return (
     <div className={`relative min-w-0 ${open ? "z-40" : ""}`}>
-      <button
-        type="button"
+      <FieldTrigger
+        variant={variant}
+        label={label}
+        value={disabled ? disabledHint || "Add date" : dateLabel}
+        hint={
+          disabled
+            ? "Tap to add a return"
+            : value
+              ? formatWeekday(value)
+              : "Choose a date"
+        }
+        muted={disabled || !value}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={dialogId}
         onClick={openCalendar}
-        className="flex w-full flex-col rounded-md px-4 py-3.5 text-left transition hover:bg-paper/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-active"
-      >
-        <span className="field-label">{label}</span>
-        {disabled ? (
-          <>
-            <span className="mt-1 font-display text-[1.35rem] leading-none font-semibold tracking-tight text-ink-faint">
-              {disabledHint || "Add date"}
-            </span>
-            <span className="mt-1.5 text-xs font-medium text-ink-soft">
-              Tap to add a return
-            </span>
-          </>
-        ) : (
-          <>
-            <span className="mt-1 font-display text-[1.35rem] leading-none font-semibold tracking-tight text-ink">
-              {formatDisplayDate(value)}
-            </span>
-            <span className="mt-1.5 text-xs font-medium text-ink-soft">
-              {formatWeekday(value)}
-            </span>
-          </>
-        )}
-      </button>
+      />
 
       {open ? (
         <>

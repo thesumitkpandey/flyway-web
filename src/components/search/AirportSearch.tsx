@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import { api, type ApiResponse, getApiErrorMessage } from "@/lib/api";
 import type { Airport } from "@/types/airports/airport";
 import { DismissOverlay } from "./DismissOverlay";
+import { FieldTrigger, type FieldVariant } from "./FieldTrigger";
 
 function airportLabel(airport: Airport): string {
   return `${airport.cityName} (${airport.iataCode})`;
@@ -13,9 +14,10 @@ function airportLabel(airport: Airport): string {
 
 type AirportSearchProps = {
   label: string;
-  value: Airport;
+  value: Airport | null;
   excludeCode?: string;
   onSelect: (airport: Airport) => void;
+  variant?: FieldVariant;
 };
 
 export function AirportSearch({
@@ -23,6 +25,7 @@ export function AirportSearch({
   value,
   excludeCode,
   onSelect,
+  variant = "card",
 }: AirportSearchProps) {
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -92,22 +95,29 @@ export function AirportSearch({
 
   return (
     <div className={`relative min-w-0 ${open ? "z-40" : ""}`}>
-      <button
-        type="button"
+      <FieldTrigger
+        variant={variant}
+        label={label}
+        value={
+          value
+            ? variant === "bar"
+              ? airportLabel(value)
+              : value.cityName
+            : variant === "bar"
+              ? `Select ${label}`
+              : "Select airport"
+        }
+        hint={
+          value
+            ? `${value.iataCode} · ${value.airportName}`
+            : "City or airport code"
+        }
+        muted={!value}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
         onClick={openPicker}
-        className="flex w-full flex-col rounded-md px-4 py-3.5 text-left transition hover:bg-paper/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-active"
-      >
-        <span className="field-label">{label}</span>
-        <span className="mt-1 truncate font-display text-[1.35rem] leading-none font-semibold tracking-tight text-ink">
-          {value.cityName}
-        </span>
-        <span className="mt-1.5 truncate text-xs font-medium text-ink-soft">
-          {value.iataCode} · {value.airportName}
-        </span>
-      </button>
+      />
 
       {open ? (
         <>
@@ -176,7 +186,7 @@ export function AirportSearch({
 
               {!loading &&
                 suggestions.map((airport, index) => {
-                  const selected = airport.iataCode === value.iataCode;
+                  const selected = value?.iataCode === airport.iataCode;
                   const active = index === activeIndex;
                   return (
                     <li key={airport.iataCode} role="presentation">

@@ -52,10 +52,12 @@ const config: Config = {
           "50%": { transform: "translate3d(12px, -8px, 0)" },
         },
       },
+      // "backwards", not "both": a transform left on the element would trap the
+      // full-screen click-away overlays used by the search fields.
       animation: {
-        "fade-up": "fade-up 0.7s ease-out both",
-        "fade-up-delay": "fade-up 0.7s ease-out 0.12s both",
-        "fade-up-delay-2": "fade-up 0.7s ease-out 0.24s both",
+        "fade-up": "fade-up 0.7s ease-out backwards",
+        "fade-up-delay": "fade-up 0.7s ease-out 0.12s backwards",
+        "fade-up-delay-2": "fade-up 0.7s ease-out 0.24s backwards",
         drift: "drift 14s ease-in-out infinite",
       },
     },

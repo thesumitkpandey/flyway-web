@@ -1,5 +1,7 @@
 import {
   addDays,
+  differenceInCalendarDays,
+  differenceInMinutes,
   format,
   isValid,
   parseISO,
@@ -38,11 +40,33 @@ export function formatClock(value?: string): string {
   return time.slice(0, 5);
 }
 
-export function formatDuration(iso?: string): string {
-  if (!iso) return "";
-  const match = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?/);
-  if (!match) return iso;
-  const hours = match[1] ? `${match[1]}h` : "";
-  const minutes = match[2] ? `${match[2]}m` : "";
-  return [hours, minutes].filter(Boolean).join(" ") || iso;
+/** Reads durations such as PT3H10M and P1DT1H30M. */
+export function durationMinutes(iso?: string): number {
+  const match = iso?.match(/^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?)?/);
+  if (!match) return 0;
+  const [days, hours, minutes] = match.slice(1).map((part) => Number(part ?? 0));
+  return days * 1440 + hours * 60 + minutes;
+}
+
+export function formatMinutes(total: number): string {
+  const hours = Math.floor(total / 60);
+  const minutes = total % 60;
+  return [hours ? `${hours}h` : "", minutes ? `${minutes}m` : ""]
+    .filter(Boolean)
+    .join(" ");
+}
+
+export function formatShortDate(iso: string): string {
+  const parsed = parseISO(iso);
+  if (!isValid(parsed)) return "";
+  return format(parsed, "EEE, d MMM");
+}
+
+/** Calendar days between two local date-times, for "+1" arrival markers. */
+export function dayOffset(from: string, to: string): number {
+  return differenceInCalendarDays(parseISO(to), parseISO(from));
+}
+
+export function minutesBetween(from: string, to: string): number {
+  return differenceInMinutes(parseISO(to), parseISO(from));
 }

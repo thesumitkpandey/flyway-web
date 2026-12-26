@@ -4,7 +4,10 @@ import { ConfigProvider, DatePicker } from "antd";
 import dayjs from "dayjs";
 import { Plus, Trash2 } from "lucide-react";
 import { useId, useState } from "react";
+import { CABINS } from "@/lib/cabins";
+import type { CabinClass } from "@/lib/flightSearchParams";
 import { DismissOverlay } from "./DismissOverlay";
+import { FieldTrigger, type FieldVariant } from "./FieldTrigger";
 
 export type Traveller = {
   id: string;
@@ -18,6 +21,10 @@ type TravelerPickerProps = {
   travellers: Traveller[];
   maxDob: string;
   onTravellersChange: (travellers: Traveller[]) => void;
+  /** Pass both to choose the cabin here too. */
+  cabin?: CabinClass;
+  onCabinChange?: (cabin: CabinClass) => void;
+  variant?: FieldVariant;
 };
 
 export function travelerSummary(travellers: Traveller[]): string {
@@ -38,7 +45,11 @@ export function TravelerPicker({
   travellers,
   maxDob,
   onTravellersChange,
+  cabin,
+  onCabinChange,
+  variant = "card",
 }: TravelerPickerProps) {
+  const cabinLabel = CABINS.find((item) => item.value === cabin)?.label;
   const dialogId = useId();
   const [open, setOpen] = useState(false);
   const total = travellers.length;
@@ -65,22 +76,18 @@ export function TravelerPicker({
 
   return (
     <div className={`relative min-w-0 ${open ? "z-40" : ""}`}>
-      <button
-        type="button"
+      <FieldTrigger
+        variant={variant}
+        label={cabinLabel ? "Traveller & Class" : "Travellers"}
+        value={[travelerSummary(travellers), cabinLabel]
+          .filter(Boolean)
+          .join(", ")}
+        hint={`${total} ${total === 1 ? "seat" : "seats"}`}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={dialogId}
         onClick={() => setOpen(true)}
-        className="flex w-full flex-col rounded-md px-4 py-3.5 text-left transition hover:bg-paper/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-active"
-      >
-        <span className="field-label">Travellers</span>
-        <span className="mt-1 font-display text-[1.35rem] leading-none font-semibold tracking-tight text-ink">
-          {travelerSummary(travellers)}
-        </span>
-        <span className="mt-1.5 text-xs font-medium text-ink-soft">
-          {total} {total === 1 ? "seat" : "seats"}
-        </span>
-      </button>
+      />
 
       {open ? (
         <>
@@ -184,6 +191,36 @@ export function TravelerPicker({
                   </button>
                 ) : null}
               </div>
+
+              {onCabinChange ? (
+                <div className="border-t border-ink/8 px-5 py-4">
+                  <p className="mb-2 text-xs font-semibold text-ink">
+                    Cabin class
+                  </p>
+                  <div
+                    role="radiogroup"
+                    aria-label="Cabin class"
+                    className="grid grid-cols-4 gap-1 rounded-md bg-paper p-1"
+                  >
+                    {CABINS.map((item) => (
+                      <button
+                        key={item.value}
+                        type="button"
+                        role="radio"
+                        aria-checked={cabin === item.value}
+                        onClick={() => onCabinChange(item.value)}
+                        className={`rounded-md py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-theme-active ${
+                          cabin === item.value
+                            ? "bg-theme-dark text-white shadow-sm"
+                            : "text-ink-soft hover:text-ink"
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
 
               {/* Footer */}
               <div className="flex items-center justify-between gap-3 border-t border-ink/8 bg-paper/55 px-5 py-3">
